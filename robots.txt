@@ -1,0 +1,23 @@
+# Kaz Gramoun — opposition à la collecte pour l'entraînement d'IA
+# (art. L. 122-5-3 du code de la propriété intellectuelle)
+# Noms de robots vérifiés dans la documentation officielle de chaque éditeur.
+
+# OpenAI — collecte pour l'entraînement des modèles
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic — collecte pour l'entraînement des modèles
+User-agent: ClaudeBot
+Disallow: /
+
+# Google — entraînement et ancrage des modèles Gemini (n'affecte pas la recherche Google)
+User-agent: Google-Extended
+Disallow: /
+
+# Common Crawl — base de données utilisée par de nombreux modèles d'IA
+User-agent: CCBot
+Disallow: /
+
+# Tous les autres robots (dont les moteurs de recherche) restent autorisés
+User-agent: *
+Allow: /

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d3a">
+<title>Kaz Gramoun — Le créole réunionnais comme lontan</title>
+<meta name="claude:search" content="Application pour apprendre le créole réunionnais à travers La Réunion d'antan : une case créole dont chaque pièce est une leçon, un conte de Ti Jean interactif, des devinettes sirandanes, des proverbes et un musée d'objets lontan à collectionner. Look de vieux cahier sur papier kraft, varangue verte et lambrequins. Type appli d'apprentissage des langues narrative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --wood:#2f5d3a; --wood2:#23462c; --tole:#b23a2a; --lamp:#e0a83c; --lamp2:#f6d98f;
+  --kraft:#f3ead5; --paper:#fffaf0; --ink:#2b2016; --muted:#6e604f; --line:#e2d4b5;
+  --ok:#2f7d47; --ko:#b23a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{height:100%}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--kraft);color:var(--ink);line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:480px;margin:0 auto;min-height:100%;position:relative;background:var(--kraft)}
+.serif{font-family:"Young Serif",Georgia,serif}
+.hand{font-family:Caveat,cursive}
+/* En-tête façon varangue avec lambrequins */
+header{background:var(--wood);color:#fff;padding:16px 18px 30px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:14px;
+  background:radial-gradient(circle at 10px 0,var(--wood) 9px,transparent 10px) 0 0/20px 14px repeat-x}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-family:"Young Serif",Georgia,serif;font-size:23px}
+.brand span{color:var(--lamp2)}
+.pill{background:rgba(255,255,255,.13);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:rgba(0,0,0,.16);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat small{font-size:11.5px;opacity:.85}
+.back{background:none;border:0;color:#fff;font-size:15px;cursor:pointer;padding:6px 0;min-height:40px}
+main{padding:28px 16px 100px}
+h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:21px;margin:4px 2px 10px}
+.sub{color:var(--muted);font-size:14px;margin:-4px 2px 14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+/* Proverbe */
+.prov{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;position:relative}
+.prov small{font-size:12px;font-weight:700;color:var(--tole)}
+.prov .cr{font-family:Caveat,cursive;font-size:27px;line-height:1.15;color:var(--wood2);margin-top:4px}
+.prov .fr{font-size:14px;color:var(--muted);margin-top:4px}
+/* Pièces de la kaz */
+.room{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+.room:active{transform:scale(.985)}
+.room .ico{width:54px;height:54px;border-radius:14px;background:#e9dcbc;color:var(--wood2);display:grid;place-items:center;flex-shrink:0}
+.room.got .ico{background:var(--wood);color:var(--lamp2)}
+.room.locked{opacity:.62}
+.room .t{flex:1}
+.room .t small{display:block;font-size:12px;font-weight:700;color:var(--tole)}
+.room .t b{display:block;font-size:15.5px}
+.room .t span{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:#eadfc4;border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lamp);border-radius:9px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#f7e3b5;color:#7a5410;white-space:nowrap}
+/* Gramoun */
+.gramoun{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.gramoun .av{width:46px;height:46px;border-radius:50%;background:var(--tole);color:#fff;display:grid;place-items:center;flex-shrink:0;font-family:"Young Serif",serif;font-size:19px}
+.gramoun .bub{background:var(--paper);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;flex:1}
+.gramoun .cr{font-family:Caveat,cursive;font-size:23px;line-height:1.2;color:var(--wood2)}
+.gramoun .fr{font-size:13.5px;color:var(--muted);margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;background:var(--wood);color:#fff;margin-top:10px;min-height:48px;font-family:inherit;text-align:center;text-decoration:none}
+.btn.lamp{background:var(--lamp);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--wood2);border:2px solid var(--wood)}
+.btn:focus-visible,.opt:focus-visible,.room:focus-visible,.mode:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.mode{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.mode b{display:block;font-size:14px}
+.mode small{color:var(--muted);font-size:12px}
+.word{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.word .cr{font-weight:700;font-size:16px;color:var(--wood2)}
+.word .fr{color:var(--muted);font-size:14px}
+.word .note{font-size:12.5px;color:#7a5410;margin-top:2px}
+.ref{border:0;background:#f7e3b5;color:#7a5410;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:middle;font-family:inherit}
+.src{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px}
+.src.hl{border:2px solid var(--lamp)}
+.src b{color:var(--wood2)}
+.src a{color:var(--tole);word-break:break-all;font-size:13px}
+ .media{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
+.media small{display:inline-block;font-size:11px;font-weight:700;background:#e3ecdf;color:var(--wood2);border-radius:99px;padding:2px 8px;margin-right:6px}
+.media span.o{font-size:12px;color:var(--muted)}
+.media b{display:block;margin-top:4px;color:var(--wood2)}
+.media p{font-size:13.5px;color:var(--ink);margin-top:2px}
+.media em{display:block;font-style:normal;font-size:13px;color:var(--tole);font-weight:700;margin-top:4px}
+ .tl{position:relative;padding-left:22px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tole);border:2px solid var(--kraft)}
+.tl .an{font-size:12px;font-weight:800;color:var(--tole);text-transform:none}
+.tl .it b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:18px;color:var(--wood2);margin:2px 0 4px}
+.tl .it p{font-size:14.5px}
+.ph{width:100%;border-radius:12px;display:block;background:#e9dcbc}
+.ph.lontan{filter:sepia(.55) contrast(1.05)}
+.alb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.alb .c{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+.alb .c img{aspect-ratio:1/1;object-fit:cover}
+.alb .c p{font-family:Caveat,cursive;font-size:20px;line-height:1.1;color:var(--wood2);margin:6px 2px 2px;min-height:22px}
+.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 10px;margin:3px 4px 0 0;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.credit{font-size:11.5px;color:var(--muted);margin-top:4px}
+.play{border:0;background:#eadfc4;border-radius:50%;width:40px;height:40px;font-size:15px;cursor:pointer;flex-shrink:0}
+/* Flashcards */
+.flash{perspective:1000px;height:290px;margin:8px 0 14px;cursor:pointer}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.front{background:var(--wood);color:#fff}
+.front .big{font-family:Caveat,cursive;font-size:44px;line-height:1.1;color:var(--lamp2)}
+.backf{background:var(--paper);border:2px solid var(--lamp);transform:rotateY(180deg)}
+.backf .big{font-size:23px;font-weight:700}
+.hint{font-size:13px;opacity:.75;margin-top:14px}
+.row{display:flex;gap:10px}
+.row .btn{margin-top:0}
+.counter{text-align:center;color:var(--muted);font-size:13px;margin-bottom:4px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.q small{color:var(--muted);font-size:13px}
+.q .big{font-family:Caveat,cursive;font-size:34px;line-height:1.15;color:var(--wood2);margin-top:4px}
+.q .fr{font-size:14px;color:var(--muted);margin-top:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15.5px;margin-bottom:9px;cursor:pointer;color:var(--ink);font-family:inherit;min-height:48px}
+.opt.ok{border-color:var(--ok);background:#e6f3ea}
+.opt.ko{border-color:var(--ko);background:#f8e4df}
+.feedback{font-weight:700;text-align:center;margin:6px 0;min-height:22px}
+.dialog .line{display:flex;gap:10px;margin-bottom:10px}
+.dialog .who{width:32px;height:32px;border-radius:50%;background:var(--lamp);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+.dialog .line.b .who{background:var(--wood);color:var(--lamp2)}
+.dialog .bub{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;flex:1}
+.dialog .bub b{color:var(--wood2)}
+.dialog .bub small{display:block;color:var(--muted)}
+.result{text-align:center;padding:16px 6px}
+.result .score{font-family:"Young Serif",serif;font-size:54px;color:var(--wood)}
+/* Rituel Kriké */
+.ritual{position:fixed;inset:0;background:var(--wood2);color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.ritual .k{font-family:Caveat,cursive;font-size:92px;line-height:1;color:var(--lamp2)}
+.ritual p{max-width:320px;opacity:.9;margin:16px 0 26px;font-size:15px}
+.ritual .btn{max-width:320px;font-size:22px;font-family:Caveat,cursive;font-weight:700}
+.flame{width:18px;height:26px;margin:0 auto 14px;background:radial-gradient(ellipse at 50% 70%,#fff4c2 0 25%,var(--lamp) 50%,transparent 72%);border-radius:50% 50% 45% 45%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.1)}}
+/* Musée */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.obj{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.obj .ico{width:64px;height:64px;margin:0 auto 6px;color:var(--wood2);display:grid;place-items:center}
+.obj.miss .ico{color:#cbbd9c}
+.obj b{display:block;font-family:Caveat,cursive;font-size:23px;line-height:1.1;color:var(--wood2)}
+.obj small{display:block;font-size:12.5px;color:var(--muted)}
+.obj p{font-size:12.5px;color:var(--ink);margin-top:6px;text-align:left}
+/* Conte */
+.story-line{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.story-line .cr{font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--wood2)}
+.story-line .fr{font-size:13.5px;color:var(--muted)}
+.gap{display:inline-block;min-width:54px;border-bottom:3px solid var(--lamp);text-align:center;color:var(--tole)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--paper);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;border:0;font-size:11.5px;color:var(--muted);cursor:pointer;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;min-height:48px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--wood2);font-weight:700}
+.premium{background:var(--wood);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px}
+.premium h3{font-family:"Young Serif",serif;font-weight:400;font-size:22px;color:var(--lamp2)}
+.premium ul{margin:12px 0 4px 18px;font-size:14.5px}
+.premium li{margin-bottom:4px}
+.price{font-size:30px;font-weight:800;margin-top:10px}
+.price small{font-size:14px;font-weight:400;opacity:.85}
+input.code{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);font-size:16px;letter-spacing:1px;margin-top:8px;background:#fff;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header id="hdr"></header>
+  <main id="main"></main>
+  <nav id="nav" aria-label="Navigation principale"></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div id="ritual"></div>
+
+<script>
+{
+/* =====================================================================
+   CONFIGURATION VENDEUR
+   ===================================================================== */
+const CONFIG = {
+  testMode: true,
+  contact: "",          // e-mail de contact pour les avis (ex. bonjour@kazgramoun.re) ; vide = masqué
+  freePlaces: 2,          // pièces de la kaz gratuites
+  freeSirandanes: 2,
+  price: "4,90 €",
+  buyUrl: "https://www.exemple.fr/acheter-kaz-gramoun",
+  dailyGoalXp: 30
+};
+
+/* =====================================================================
+   ICÔNES (objets lontan + navigation), dessin au trait
+   ===================================================================== */
+const ICONS = {
+  lanp:'<path d="M18 40h12M20 40l1-6h6l1 6"/><path d="M19 34c-3-2-4-6-2-10 1-3 4-4 7-4s6 1 7 4c2 4 1 8-2 10z"/><path d="M21 20v-4h6v4"/><path d="M24 16c-2-2-1-5 0-7 1 2 2 5 0 7z"/>',
+  pilon:'<path d="M12 26h24l-3 14H15z"/><path d="M10 26h28"/><path d="M28 24l8-16"/><circle cx="36.5" cy="7" r="2"/>',
+  bertel:'<path d="M14 14h20l2 26H12z"/><path d="M14 22h22M13 30h23M20 14v26M28 14v26"/><path d="M18 14c0-5 12-5 12 0"/>',
+  lambrequin:'<path d="M5 12h38M5 12v6M43 12v6"/><path d="M5 18q3.2 9 6.3 0q3.2 9 6.3 0q3.2 9 6.3 0q3.2 9 6.3 0q3.2 9 6.3 0q3.2 9 6.3 0"/><circle cx="8.2" cy="24" r="1.3"/><circle cx="20.8" cy="24" r="1.3"/><circle cx="33.4" cy="24" r="1.3"/>',
+  soubik:'<path d="M10 22h28l-4 18H14z"/><path d="M12 28h24M13 34h22"/><path d="M15 22c0-10 18-10 18 0"/>',
+  gregue:'<path d="M14 16h18v20c0 3-2 4-4 4H18c-2 0-4-1-4-4z"/><path d="M32 20h4c2 0 3 2 3 4s-1 4-3 4h-4"/><path d="M14 20l-6-4"/><path d="M18 16v-4h10v4"/>',
+  kayamb:'<rect x="8" y="14" width="32" height="20" rx="2"/><path d="M13 14v20M18 14v20M23 14v20M28 14v20M33 14v20"/><path d="M8 24h32"/>',
+  kaz:'<path d="M8 22L24 10l16 12"/><path d="M12 20v18h24V20"/><path d="M21 38v-9h6v9"/><path d="M12 24h24" stroke-dasharray="2 2"/>',
+  feu:'<path d="M24 40c-8 0-12-5-12-11 0-7 6-10 8-16 3 4 3 7 2 10 3-2 5-5 5-9 5 4 9 9 9 15 0 6-4 11-12 11z"/>',
+  musee:'<path d="M8 18L24 9l16 9"/><path d="M10 40h28M12 18v18M20 18v18M28 18v18M36 18v18"/>',
+  livre:'<path d="M8 10h13c2 0 3 1 3 3v27c0-2-1-3-3-3H8z"/><path d="M40 10H27c-2 0-3 1-3 3v27c0-2 1-3 3-3h13z"/>',
+  ardoise:'<rect x="7" y="10" width="34" height="26" rx="2"/><path d="M13 18h14M13 24h20M13 30h9"/><path d="M18 36l-3 6M30 36l3 6"/>',
+  etoile:'<path d="M24 8l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>'
+};
+const svg=(n,s=40)=>`<svg viewBox="0 0 48 48" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+
+const SOURCES={"1":{"org":"Île de la Réunion Tourisme (IRT), office régional du tourisme","title":"Lexique créole — mots, expressions et proverbes","url":"https://en.reunion.fr/organize/useful-information-before-travelling/creole-glossary"},"2":{"org":"Document de G. Ramassamy et P. Bègue publié sur le site de l'Académie de La Réunion (ac-reunion.fr)","title":"Éléments de grammaire comparative Créole / Français","url":"https://ac-reunion.fr/media/32574/download"},"3":{"org":"Ministère de la Culture — Inventaire du patrimoine culturel immatériel, fiche n° 2017_67717_INV_PCI_FRANCE_00390 (2017)","title":"Le conte traditionnel à la Réunion — Rakontaz zistoir la Renion","url":"https://www.culture.gouv.fr/Media/Thematiques/Patrimoine-culturel-immateriel/Files/Fiches-inventaire-du-PCI/Le-conte-traditionnel-de-la-Reunion-Rakontaz-zistoir-la-Renion"},"4":{"org":"Île de la Réunion Tourisme (IRT)","title":"Les trésors en paille de chouchou (bertels, Hell-Bourg)","url":"https://en.reunion.fr/organize/our-experiences/treasures-made-from-chouchou-straw"},"5":{"org":"Bibliothèque nationale de France — revue Takam Tikou","title":"Notice de « Dans mon soubik » (A. Grondin, S. Andoche, S. Patel, Epsilon jeunesse)","url":"https://takamtikou.bnf.fr/print/pdf/node/1417"},"6":{"org":"Éduscol, site du ministère de l'Éducation nationale (2026)","title":"Exemples pour la mise en œuvre du programme de créole réunionnais pour les classes de collège","url":"https://eduscol.education.gouv.fr/sites/default/files/document/exemples-miseenoeuvre-creole-reunionnais-collegepdf-127190.pdf"},"7":{"org":"Département de La Réunion — musée Léon Dierx (2019)","title":"Dossier de presse de l'exposition « Le jour de l'abolition »","url":"https://www.departement974.fr/sites/default/files/2019-05/dossier-presse-leon-dierx-expo-le-jour-de-labolition-2019.pdf"},"8":{"org":"UNESCO — Patrimoine culturel immatériel de l'humanité","title":"Le maloya, musique, chants et danse de l'île de La Réunion (inscrit en 2009)","url":"https://ich.unesco.org/fr/RL/le-maloya-musique-chants-et-danse-de-l-le-de-la-re-munion-00249"},"9":{"org":"Département de La Réunion (2024)","title":"Dossier de presse de l'hommage aux travailleurs engagés, Lazaret de La Grande Chaloupe","url":"https://www.departement974.fr/sites/default/files/hommage_aux_travailleurs_engages_-_11_nov_2024_-_dossier_de_presse.pdf"},"10":{"org":"Réunion La 1ère — France Télévisions (2021)","title":"Programmation spéciale Fête de la liberté, le 20 Désamb'","url":"https://www.francetvpro.fr/contenu-de-presse/25197246"},"11":{"org":"Île de la Réunion Tourisme","title":"Artisanat et maîtres artisans","url":"https://en.reunion.fr/discover/reunion-island-heritage/handicrafts-and-master-craftsmen"},"12":{"org":"INA — Institut national de l'audiovisuel","title":"L'histoire du maloya (archive, 19 décembre 1998)","url":"https://fresques.ina.fr/danses-sans-visa-en/fiche-media/Dasavi00600/the-history-of-maloya.html"},"13":{"org":"Insee — Insee Analyses Réunion n° 70 (juillet 2022)","title":"Entre langue créole, musiques des Mascareignes et influence internationale","url":"https://www.insee.fr/fr/statistiques/6469054"}};
+const PROVERBES=[{"cr":"Na in zour i apèl demin.","fr":"La roue tourne. (Litt. : demain arrive.)","s":1},{"cr":"Fourmi i mars sous la tèr, domoun i koné.","fr":"Ce qu'on essaie de cacher finit toujours par se savoir. (Litt. : tout le monde sait que les fourmis marchent sous la terre.)","s":1},{"cr":"Zanfan i plèr pa i gyen pa tété.","fr":"Qui ne demande rien n'obtient rien. (Litt. : l'enfant qui ne pleure pas n'a pas son lait.)","s":1},{"cr":"La pasians i géri la gal.","fr":"La patience guérit tout. (Litt. : la patience guérit la gale.)","s":1},{"cr":"Ti ash i koup gro bwa.","fr":"Tout vient à point à qui sait attendre. (Litt. : une petite hache peut couper une grosse bûche.)","s":1},{"cr":"Fé pa la bou avan la pli.","fr":"Ne mets pas la charrue avant les bœufs. (Litt. : on ne fait pas la boue avant la pluie.)","s":1},{"cr":"La lang na pwin le zo.","fr":"Les paroles ont peu de valeur. (Litt. : la langue n'a pas d'os.)","s":1},{"cr":"Kan i koz ek boukané, sosis res pandiyé.","fr":"Quand on parle à l'un, l'autre n'a pas à s'en mêler. (Litt. : quand on parle à la viande boucanée, la saucisse reste pendue.)","s":1},{"cr":"Bondié i puni pa le roche.","fr":"Le malheur ne tombe que sur ceux qui le méritent. (Litt. : le Bon Dieu ne punit pas les pierres.)","s":1},{"cr":"Dann oui na pwin batay.","fr":"Dire oui évite la discussion. (Litt. : dans le oui, il n'y a pas de bataille.)","s":1},{"cr":"Gro poison i bèk si le tar.","fr":"Tout vient à point à qui sait attendre. (Litt. : les gros poissons mordent tard.)","s":1},{"cr":"I geyn le pus a fors frékant le sien.","fr":"Les mauvaises fréquentations sont dangereuses. (Litt. : à force de fréquenter les chiens, on attrape des puces.)","s":1},{"cr":"An atendan, kabri i manz salad.","fr":"Un problème sans solution s'éternise. (Litt. : en attendant, le cabri mange la salade.)","s":1},{"cr":"Ou donn in pié, i pran le karo.","fr":"Tu donnes un doigt, on te prend le bras. (Litt. : tu donnes un plant, on te prend tout le champ.)","s":1}];
+const MEDIA=[{"type":"Vidéo","org":"Île de la Réunion Tourisme","title":"Le kayamb","desc":"Rencontre avec Jean-Noël, qui fabrique des kayambs depuis 40 ans.","url":"https://en.reunion.fr/reunion-traditions","for":["p7"]},{"type":"Vidéo","org":"Île de la Réunion Tourisme","title":"Le ferblantier","desc":"Dans l'atelier de Jany, à Saint-Leu, qui fabrique arrosoirs, filtres à café et autres objets en fer-blanc.","url":"https://en.reunion.fr/reunion-traditions","for":["p6"]},{"type":"Vidéo","org":"Île de la Réunion Tourisme","title":"La boutique « chinoise »","desc":"Deux frères tiennent une boutique centenaire héritée de leur père.","url":"https://en.reunion.fr/reunion-traditions","for":["p5"]},{"type":"Vidéo","org":"Île de la Réunion Tourisme","title":"Le fonnkèr","desc":"La poésie créole, dite lors de rencontres appelées kabar poèm.","url":"https://en.reunion.fr/reunion-traditions","for":["veillee"]},{"type":"Radio","org":"Réunion La 1ère","title":"Samèm La Rényon","desc":"Une chronique sur ce qui fait La Réunion, du bertel au kabar. À la radio, sur Facebook et sur YouTube.","url":"https://la1ere.franceinfo.fr/programme-audio/samem-la-renyon-15029/","for":["p3"]},{"type":"Radio","org":"Réunion La 1ère","title":"Objets de mémoire","desc":"Une chronique de Jacky Revel sur les objets lontan, leur usage et leur place dans la vie de tous les jours.","url":"https://la1ere.franceinfo.fr/programme-audio/objets-de-memoire-15098/","for":["musee","p1"]},{"type":"Documentaire","org":"Réunion La 1ère","title":"Réunion des métiers lontan","desc":"Documentaire de Nicolas Klein (Archipels, 2020, 52 min) sur des artisans qui perpétuent les techniques ancestrales.","url":"https://www.francetvpro.fr/contenu-de-presse/4150653","for":["musee"]},{"type":"Émission","org":"Réunion La 1ère","title":"Kriké… Kraké ! avec Anny Grondin","desc":"Rencontre avec une gardienne du conte créole, pendant la Semaine créole 2021.","url":"https://www.francetvpro.fr/contenu-de-presse/22628520","for":["veillee"]},{"type":"Archive vidéo","org":"INA","title":"L'histoire du maloya","desc":"Présentation du maloya, musique traditionnelle de La Réunion (1998, 1 min 52).","url":"https://fresques.ina.fr/danses-sans-visa-en/fiche-media/Dasavi00600/the-history-of-maloya.html","for":["veillee"]},{"type":"Patrimoine mondial","org":"UNESCO","title":"Le maloya","desc":"La fiche officielle du maloya, musique, chant et danse de La Réunion, inscrit en 2009 sur la Liste représentative du patrimoine culturel immatériel de l'humanité.","url":"https://ich.unesco.org/fr/RL/le-maloya-musique-chants-et-danse-de-l-le-de-la-re-munion-00249","for":["memoire"]},{"type":"Commémoration","org":"Département de La Réunion","title":"Hommage aux travailleurs engagés","desc":"Chaque 11 novembre, au Lazaret de La Grande Chaloupe, un hommage est rendu aux travailleurs engagés.","url":"https://www.departement974.fr/sites/default/files/hommage_aux_travailleurs_engages_-_11_nov_2024_-_dossier_de_presse.pdf","for":["memoire"]},{"type":"Étude","org":"Insee — Insee Analyses Réunion n° 70 (juillet 2022)","title":"Entre langue créole, musiques des Mascareignes et influence internationale","desc":"81 % des Réunionnais de 15 ans ou plus déclarent maîtriser le créole ; 94 % de ceux à qui leurs parents le parlaient le parlent aussi ; 73 % des 15-24 ans le parlent, contre 83 % des 60 ans ou plus.","url":"https://www.insee.fr/fr/statistiques/6469054","for":["veillee"]}];
+const ZISTOIR={"title":"Ti-Jean ek Grandiab","lines":[{"cr":"Kriké ! — Kraké !","fr":"Le conteur demande si le public est prêt ; le public lui donne la parole.","s":3},{"cr":"Nana lontan, lontan minm…","fr":"Il y a longtemps, très longtemps…","s":3},{"cr":"Ti-Jean la sort la kaz.","fr":"Ti-Jean est sorti de la maison."},{"cr":"Dann somin, li la rankont Grandiab.","fr":"Sur le chemin, il a rencontré Grandiab, le Grand Diable."},{"cr":"Grandiab i domann : « ___ ou sa ? »","fr":"Grandiab demande : « Où vas-tu ? »","ans":"Ousa","opts":["Ousa","Kansa","Kisa"]},{"cr":"« Mi sa rod in cari pou mon ___. »","fr":"« Je vais chercher un cari pour ma maman. »","ans":"momon","opts":["momon","loto","soulyé"]},{"cr":"Grandiab i vé ___ lo cari.","fr":"Grandiab veut manger le cari.","ans":"manžé","opts":["manžé","bat karé","moucater"]},{"cr":"Mé Ti-Jean lé malin : li la sov avèk lo cari !","fr":"Mais Ti-Jean est malin : il s'est sauvé avec le cari !"},{"cr":"Si zistoir lé mantèr, la pa moin lotèr.","fr":"Si l'histoire est fausse, ce n'est pas moi l'auteur.","s":3}]};
+const PLACES=[{"id":1,"place":"La varangue","title":"Dire bonjour","goal":"Saluer, prendre des nouvelles","intro":{"cr":"Bonzour marmay ! Koman i lé ?","fr":"Bonjour mon enfant ! Comment ça va ?"},"objet":{"id":"lanp","cr":"La lampe","fr":"La lumière de la veillée","s":3,"story":"Lontan, les contes se disaient surtout le soir après le repas, la famille réunie près du lit d'un grand-parent, souvent à la lumière d'une lampe."},"words":[{"cr":"Koman i lé ?","fr":"Comment ça va ?","s":1},{"cr":"Léla","fr":"Je vais bien","s":1},{"cr":"Lé bon","fr":"D'accord (OK)","s":1},{"cr":"Lé mol","fr":"Pas terrible","s":1},{"cr":"Santé vié moun","fr":"Ça pourrait aller mieux","s":1},{"cr":"Kwélafé ?","fr":"Quoi de neuf ? Qu'est-ce qui se passe ?","s":1},{"cr":"Sa mèm","fr":"C'est ça, exactement","s":1},{"cr":"Bonzour","fr":"Bonjour"},{"cr":"Mersi","fr":"Merci"}],"dialog":[["G","Bonzour marmay ! Koman i lé ?","Bonjour mon enfant ! Comment ça va ?"],["M","Léla. É ou, Gramoun ?","Je vais bien. Et toi, Gramoun ?"],["G","Lé bon ! Kwélafé ?","Ça va ! Quoi de neuf ?"]],"mission":"Dis bonjour à un proche en créole : « Koman i lé ? » Il te répondra peut-être « Léla »."},{"id":2,"place":"Lakour","title":"Se présenter","goal":"Les pronoms : je, tu, il, nous…","intro":{"cr":"Dann lakour, tout moun i koné aou. Di amoin ou lé kisa.","fr":"Dans la cour, tout le monde te connaît. Dis-moi qui tu es."},"objet":{"id":"pilon","cr":"Pilon","fr":"Le mortier à épices","s":1,"story":"Le pilon, c'est le mortier qui sert à écraser les épices."},"words":[{"cr":"moin","fr":"je","s":2},{"cr":"mi","fr":"je (devant le verbe)","note":"Forme présente dans « Mi aime a ou » (réf. 1)."},{"cr":"ou","fr":"tu / vous (politesse)","s":2},{"cr":"toué","fr":"tu","s":2},{"cr":"li","fr":"il / elle","s":2,"note":"Variantes selon la source : lï, lu."},{"cr":"nou","fr":"nous","s":2},{"cr":"zot","fr":"vous","s":2},{"cr":"banna","fr":"ils / elles","s":2},{"cr":"Mi aime a ou","fr":"Je t'aime","s":1}],"dialog":[["G","Ou lé kisa, marmay ?","Qui es-tu, mon enfant ?"],["M","Moin lé Léa. Banna lé mon frèr.","Je suis Léa. Eux, ce sont mes frères."],["G","Nou lé kontan war azot !","Nous sommes contents de vous voir !"]],"mission":"Présente-toi à quelqu'un de ta famille : « Moin lé… » suivi de ton prénom."},{"id":3,"place":"Lo somin","title":"Poser des questions","goal":"Qui, quoi, où, quand, combien, pourquoi","objet":{"id":"bertel"}},{"id":4,"place":"La kaz","title":"La famille","goal":"Parler des tiens","objet":{"id":"lambrequin"}},{"id":5,"place":"La boutik","title":"Compter et l'heure","goal":"Les nombres et l'heure","objet":{"id":"soubik"}},{"id":6,"place":"La kuizine","title":"Manger","goal":"Les plats et la cuisine d'autrefois","objet":{"id":"gregue"}},{"id":7,"place":"Lo bazar","title":"Sortir et se débrouiller","goal":"Bouger, demander, ne pas se perdre","objet":{"id":"kayamb"}}];
+PLACES.forEach(p=>p.words&&p.words.forEach((w,i)=>w.id=p.id+"-"+i));
+const SIRANDANES=[{"q":"Kosa in soz ? Mi klèr lo swar kan gramoun i rakont zistoir.","fr":"Qu'est-ce que c'est ? J'éclaire le soir quand le grand-parent raconte des histoires.","ans":"La lampe","opts":["La lampe","Grègue","Kayamb"]},{"q":"Kosa in soz ? Mi lé an fèr-blan, mi pas lo kafé.","fr":"Qu'est-ce que c'est ? Je suis en fer-blanc, je passe le café.","ans":"Grègue","opts":["Bertel","Grègue","Pilon"]}];
+const SIR_TOTAL=5;
+const LEKOL=[{"id":"k1","title":"Dire « non »","rule":"La négation se place après le verbe : pa (ne… pas), pï (ne… plus), ponkor (ne… pas encore), žamé (ne… jamais).","ex":[{"cr":"M'i manž pa.","fr":"Je ne mange pas.","s":2},{"cr":"Li vé pï alé Maurice.","fr":"Il ne veut plus aller à Maurice.","s":2},{"cr":"Li lé ponkor la.","fr":"Il n'est pas encore là.","s":2,"ours":true},{"cr":"Li sava žamé la mèr.","fr":"Il ne va jamais à la mer.","s":2,"ours":true}],"quiz":[{"q":"Comment dit-on « ne… plus » ?","ans":"pï","opts":["pï","pa","žamé"]},{"q":"Comment dit-on « ne… jamais » ?","ans":"žamé","opts":["ponkor","žamé","pï"]},{"q":"Comment dit-on « ne… pas encore » ?","ans":"ponkor","opts":["pa","ponkor","pï"]}]},{"id":"k2","title":"Le temps des verbes"},{"id":"k3","title":"Un, le, les"},{"id":"k4","title":"Toutes les questions"}];
+const FAUX_AMIS=[{"cr":"Tantine","vrai":"petite amie","piege":"tante","s":1},{"cr":"Dégaž","vrai":"se dépêcher","piege":"dégager","s":2},{"cr":"Lö gouté","vrai":"le petit-déjeuner","piege":"le goûter de l'après-midi","s":2},{"cr":"Tarzé","vrai":"être en retard","piege":"tarder","s":2}];
+const FAUX_TOTAL=12;
+const RELIEF=[{"cr":"bor la mèr","zone":"ba"},{"cr":"bor d'mèr","zone":"ba"},{"cr":"batan-dé-lam","zone":"ba"},{"cr":"lé-ba","zone":"ba"},{"cr":"lé-o","zone":"o"},{"cr":"la montagne","zone":"o"},{"cr":"lé sirk","zone":"o"},{"cr":"piton","zone":"o"},{"cr":"ilèt","zone":"o"}];
+const MEMOIRE=[{"an":"Fin du XVIIe siècle","title":"Une langue née de la rencontre","text":"Le créole est lié au peuplement de La Réunion dès la fin du XVIIe siècle : des arrivants de statuts et d'origines géographiques très divers l'ont créé et parlé.","s":3},{"an":"Au temps de l'esclavage","title":"Les Hauts, refuge des marrons","text":"Les marrons, des Noirs qui fuyaient l'esclavage et les plantations, cherchaient refuge dans les Hauts, du côté de la Plaine-des-Cafres et du Piton de la Fournaise. Quand tu dis « lé-o », tu parles aussi de cette histoire.","s":11},{"an":"Au temps de l'esclavage","title":"Le maloya, voix des plantations","text":"Selon l'UNESCO, le maloya a été créé par des esclaves malgaches et africains dans les plantations sucrières, puis adopté par toute la population de l'île.","s":8},{"an":"20 décembre 1848","title":"La liberté","text":"Ce jour-là, à Saint-Denis, plus de 60 000 esclaves deviennent libres, à l'issue du discours du commissaire de la République Sarda-Garriga sur la place du Gouvernement.","s":7},{"an":"Après 1848","title":"Les engagés","text":"Des travailleurs engagés, venus pour la majorité d'Inde, de Chine, d'Afrique et de Madagascar, arrivent pour remplacer la main-d'œuvre esclave dans les plantations de canne. Beaucoup passent par la quarantaine du Lazaret de La Grande Chaloupe, où un hommage leur est rendu chaque 11 novembre.","s":9},{"an":"1981","title":"Le maloya reconnu","text":"Longtemps censuré, le maloya n'est officiellement reconnu qu'en 1981.","s":12},{"an":"2009","title":"Le maloya, patrimoine de l'humanité","text":"Le maloya est inscrit sur la Liste représentative du patrimoine culturel immatériel de l'humanité de l'UNESCO.","s":8},{"an":"2017","title":"Le conte entre à l'inventaire","text":"Le conte traditionnel de La Réunion, « Rakontaz zistoir la Renion », est inscrit à l'Inventaire du patrimoine culturel immatériel en France.","s":3},{"an":"Chaque 20 décembre","title":"Le 20 Désamb', fête de la liberté","text":"L'île organise la fête de la liberté en commémoration de l'abolition de l'esclavage, proclamée le 20 décembre 1848.","s":10},{"an":"Aujourd'hui","title":"Une langue vivante, à transmettre","text":"81 % des Réunionnais de 15 ans ou plus déclarent maîtriser le créole. Mais 73 % des 15-24 ans le parlent, contre 83 % des 60 ans ou plus : la transmission en famille compte.","s":13}];
+const PHOTOS={"listoir":{"src":"photo-usine-sucre-georgi.jpg","alt":"Usine sucrière à La Réunion, photographie de la fin du XIXe siècle","legende":"Une usine sucrière, entre 1879 et 1891","credit":"Henri Georgi (vers 1853-1891), Archives nationales d'outre-mer (France)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Usine-sucre-Georgi-1.jpg"},"musee":[{"src":"photo-charroi-beaufonds.jpg","alt":"Charroi de cannes à Beaufonds","legende":"Charroi à Beaufonds, entre 1879 et 1891","credit":"Henri Georgi (vers 1853-1891), Archives nationales d'outre-mer (France)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Charroi-Beaufonds-Georgi.jpg"},{"src":"photo-train-place-gouvernement.jpg","alt":"Train arrêté sur la place du Gouvernement à Saint-Denis","legende":"Saint-Denis, un train arrêté place du Gouvernement","credit":"Carte postale, auteur anonyme, vers 1900-1910. Domaine public (Wikimedia Commons, collection personnelle)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Saint-Denis-R%C3%A9union.Train_arr%C3%AAt%C3%A9,_place_du_Gouvernement.jpg"},{"src":"photo-rue-de-paris-passants.jpg","alt":"Passants rue de Paris à Saint-Denis","legende":"Saint-Denis, passants rue de Paris","credit":"Carte postale, auteur anonyme, vers 1900-1910. Domaine public (Wikimedia Commons, collection personnelle)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Saint-Denis-R%C3%A9union.Rue_de_Paris.Passants.jpg"},{"src":"photo-rue-du-barachois.jpg","alt":"Rue du Barachois à Saint-Denis","legende":"Saint-Denis, rue du Barachois","credit":"Carte postale, auteur anonyme, vers 1900-1910. Domaine public (Wikimedia Commons, collection personnelle)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Saint-Denis-R%C3%A9union.Rue_du_Barachois.jpg"},{"src":"photo-la-gare.jpg","alt":"La gare de Saint-Denis","legende":"Saint-Denis, la gare","credit":"Carte postale, auteur anonyme, vers 1900-1910. Domaine public (Wikimedia Commons, collection personnelle)","licence":"Domaine public","page":"https://commons.wikimedia.org/wiki/File:Saint-Denis-R%C3%A9union.La_gare.jpg"}]};
+const KDF_ITER=150000;
+const VAULT={"iv":"DHK2h0ydG6G2KBn1","ct":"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"};
+const WRAPS={};
+/* =====================================================================
+   ÉTAT
+   ===================================================================== */
+const KEY="kazgramoun_v1";
+let S={xp:0,streak:0,lastDay:null,todayXp:0,boxes:{},done:{},objets:{},sir:{},story:false,lek:{},fa:{},relief:0,premium:false,lastKrike:null};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dkey(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d);};
+function touchDay(){const t=today();if(S.lastDay===t)return;S.streak=(S.lastDay===yesterday())?S.streak+1:1;S.lastDay=t;S.todayXp=0;save();}
+function addXp(n){touchDay();S.xp+=n;S.todayXp+=n;save();}
+if(S.lastDay&&S.lastDay!==today()){S.todayXp=0;if(S.lastDay!==yesterday())S.streak=0;save();}
+
+const open=p=>p.id<=CONFIG.freePlaces||(S.premium&&!!p.words);
+const box=id=>S.boxes[id]||0;
+const mastery=p=>Math.round(100*p.words.reduce((a,w)=>a+Math.min(box(w.id),3),0)/(p.words.length*3));
+const setBox=(id,ok)=>{S.boxes[id]=ok?Math.min(box(id)+1,5):Math.max(box(id)-1,0);save();};
+
+/* =====================================================================
+   OUTILS
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2000);}
+const ref=n=>n?`<button class="ref" data-src="${n}" aria-label="Voir la source ${n}">réf. ${n}</button>`:"";
+const playBtn=w=>w.audio?`<button class="play" data-audio="${esc(w.audio)}" aria-label="Écouter ${esc(w.cr)}">▶</button>`:"";
+const mediaFor=k=>MEDIA.filter(m=>m.for.includes(k));
+const mediaCards=list=>list.map(m=>`<a class="media" href="${esc(m.url)}" target="_blank" rel="noopener"><small>${esc(m.type)}</small><span class="o">${esc(m.org)}</span><b>${esc(m.title)}</b><p>${esc(m.desc)}</p><em>Ouvrir sur le site officiel ↗</em></a>`).join("");
+const mediaBlock=(k,t)=>{const l=mediaFor(k);return l.length?`<h2 style="margin-top:20px">${t||"À voir, à écouter"}</h2><p class="sub">Sur les sites officiels. Contenus extérieurs à Kaz Gramoun.</p>${mediaCards(l)}`:"";};
+document.addEventListener("click",e=>{const r=e.target.closest("[data-src]");if(r){e.stopPropagation();sources(+r.dataset.src);return;}const b=e.target.closest("[data-audio]");if(b){e.stopPropagation();try{new Audio(b.dataset.audio).play().catch(()=>{});}catch(_){}}});
+/* Coffre chiffré : le contenu payant n'existe qu'en version chiffrée (AES-GCM) dans cette page */
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=u=>btoa(String.fromCharCode(...u));
+async function unwrap(code){
+  const m=/^KG-(\d{4})-/.exec(code);if(!m||!WRAPS[m[1]])return null;
+  const w=WRAPS[m[1]];
+  try{
+    const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+    const kc=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(w.s),iterations:KDF_ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(w.iv)},kc,b64d(w.ct)));
+  }catch(e){return null;}
+}
+async function openVault(raw){
+  const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(VAULT.iv)},k,b64d(VAULT.ct));
+  const data=JSON.parse(new TextDecoder().decode(pt));
+  data.places.forEach(full=>{const p=PLACES.find(x=>x.id===full.id);if(p&&!p.words){Object.assign(p,full);p.words.forEach((w,i)=>w.id=p.id+"-"+i);}});
+  if(SIRANDANES.length<SIR_TOTAL)data.sirandanes.forEach(x=>SIRANDANES.push(x));
+  (data.lekol||[]).forEach(full=>{const k=LEKOL.find(x=>x.id===full.id);if(k&&!k.ex)Object.assign(k,full);});
+  if(FAUX_AMIS.length<FAUX_TOTAL)(data.faux||[]).forEach(x=>FAUX_AMIS.push(x));
+}
+const dayIndex=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);};
+
+/* =====================================================================
+   RITUEL D'OUVERTURE « Kriké ! — Kraké ! »
+   ===================================================================== */
+function ritual(){
+  if(S.lastKrike===today())return;
+  const r=$("#ritual");
+  r.innerHTML=`<div class="ritual"><div class="flame"></div><div class="k">Kriké !</div>
+  <p>Lontan, le conteur lançait « Kriké ! » et le public répondait « Kraké ! » pour dire : on est prêts, raconte.</p><p style="font-size:12px;opacity:.7;margin-top:-14px">Source : Ministère de la Culture, inventaire du patrimoine culturel immatériel.</p>
+  <button class="btn lamp" id="krake">Kraké !</button></div>`;
+  $("#krake").onclick=()=>{S.lastKrike=today();addXp(2);r.innerHTML="";toast("Gramoun i atann aou. +2 XP");home();};
+}
+
+/* =====================================================================
+   EN-TÊTE ET NAVIGATION
+   ===================================================================== */
+const TABS=[["kaz","La kaz","kaz"],["lekol","Lékol","ardoise"],["veillee","Veillée","feu"],["musee","Musée","musee"],["premium","Premium","etoile"]];
+$("#nav").innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${svg(t[2],22)}${t[1]}</button>`).join("");
+$$("nav button").forEach(b=>b.onclick=()=>({kaz:home,lekol:lekol,veillee:veillee,musee:musee,premium:premium})[b.dataset.tab]());
+const setTab=t=>$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+
+function header(title,back){
+  if(back){
+    $("#hdr").innerHTML=`<div class="top"><button class="back" id="bk">← Retour</button><span class="pill">${S.xp} XP</span></div><div class="brand" style="margin-top:4px;font-size:20px">${esc(title)}</div>`;
+    $("#bk").onclick=back;return;
+  }
+  const pct=Math.min(100,Math.round(100*S.todayXp/CONFIG.dailyGoalXp));
+  const nObj=Object.keys(S.objets).length;
+  $("#hdr").innerHTML=`<div class="top"><div><div class="brand">Kaz <span>Gramoun</span></div><div style="font-size:12.5px;opacity:.85;margin-top:-2px">L'histoire vivante de La Réunion, en créole</div></div><span class="pill">${S.premium?"Premium":"Version découverte"}</span></div>
+  <div class="stats"><div class="stat"><b>${S.streak}</b><small>jour(s) d'affilée</small></div><div class="stat"><b>${pct}%</b><small>objectif du jour</small></div><div class="stat"><b>${nObj}/7</b><small>objets lontan</small></div></div>`;
+}
+
+/* =====================================================================
+   LA KAZ (accueil)
+   ===================================================================== */
+function LST(){return `<button class="room" id="lst" style="background:var(--wood2);color:#fff;border-color:var(--wood2)"><span class="ico" style="background:rgba(255,255,255,.12);color:var(--lamp2)">${svg("musee",34)}</span><span class="t"><small style="color:var(--lamp2)">Listoir · accès libre</small><b>L'histoire vivante de La Réunion</b><span style="color:#d6e2d2">De la naissance du créole à aujourd'hui</span></span></button>`;}
+function home(){
+  setTab("kaz");header();
+  const p=PROVERBES[dayIndex()%PROVERBES.length];
+  let h=`<div class="prov"><small>Provèrb du jour</small>${ref(p.s)}<div class="cr">${esc(p.cr)}</div><div class="fr">${esc(p.fr)}</div></div>
+  <h2>La kaz de Gramoun Lucie</h2><p class="sub">Chaque pièce est une leçon. Réussis son quiz pour gagner un objet lontan.</p>`;
+  PLACES.forEach(pl=>{
+    const o=open(pl),got=S.objets[pl.objet.id];
+    h+=`<button class="room ${got?"got":""} ${o?"":"locked"}" data-p="${pl.id}">
+      <span class="ico">${svg(pl.objet.id,34)}</span>
+      <span class="t"><small>${esc(pl.place)}</small><b>${esc(pl.title)}</b><span>${esc(pl.goal)}</span>${o?`<span class="bar" style="display:block"><i style="width:${mastery(pl)}%"></i></span>`:""}</span>
+      ${o?(got?'<span class="tag">Objet gagné</span>':""):'<span class="tag">Premium</span>'}
+    </button>`;
+    if(pl.id===CONFIG.freePlaces)h+=LST();
+  });
+  h+=`<button class="room" id="srcbtn"><span class="ico">${svg("livre",34)}</span><span class="t"><small>Fiabilité</small><b>Nos sources officielles</b><span>Chaque mot renvoie à sa source</span></span></button>`;
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  $("#srcbtn").onclick=()=>sources();
+  $$("[data-p]").forEach(el=>el.onclick=()=>{const pl=PLACES.find(x=>x.id==el.dataset.p);open(pl)?place(pl):premium();});
+  $("#lst").onclick=()=>memoire(home);
+}
+
+function place(pl){
+  setTab("kaz");header(pl.place+" · "+pl.title,home);
+  let h=`<div class="gramoun"><div class="av">G</div><div class="bub"><div class="cr">${esc(pl.intro.cr)}</div><div class="fr">${esc(pl.intro.fr)}</div></div></div>
+  ${pl.mission?`<div class="card" style="border:2px dashed var(--lamp)"><b style="color:var(--tole);font-size:13px">Mission famille</b><p style="margin-top:4px">${esc(pl.mission)}</p><p style="font-size:12px;color:var(--muted);margin-top:4px">Le créole se transmet à la maison : essaie pour de vrai.</p></div>`:""}
+  <div class="modes">
+    <button class="mode" id="m1"><b>Cartes</b><small>Mémoriser</small></button>
+    <button class="mode" id="m2"><b>Quiz</b><small>Gagner l'objet</small></button>
+    <button class="mode" id="m3"><b>Dialogue</b><small>Avec Gramoun</small></button>
+  </div><h2>Les mots de la pièce</h2>`;
+  pl.words.forEach(w=>h+=`<div class="word"><div><div class="cr">${esc(w.cr)}${ref(w.s)}</div><div class="fr">${esc(w.fr)}</div>${w.note?`<div class="note">${esc(w.note)}</div>`:""}</div>${playBtn(w)}</div>`);
+  h+=mediaBlock("p"+pl.id);
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  $("#m1").onclick=()=>flashcards(pl.words,()=>place(pl),pl.place);
+  $("#m2").onclick=()=>quiz(pl,()=>place(pl));
+  $("#m3").onclick=()=>dialog(pl);
+}
+
+function flashcards(words,back,label){
+  const deck=shuffle(words);let i=0;
+  header("Cartes · "+label,back);
+  const draw=()=>{
+    if(i>=deck.length){addXp(5);$("#main").innerHTML=`<div class="result"><div class="score">Lé bon !</div><h2>Paquet terminé</h2><p class="sub">+5 XP</p><button class="btn" id="again">Recommencer</button><button class="btn ghost" id="out">Terminer</button></div>`;$("#again").onclick=()=>flashcards(words,back,label);$("#out").onclick=back;return;}
+    const w=deck[i];
+    $("#main").innerHTML=`<div class="counter">${i+1} / ${deck.length}</div>
+      <div class="flash" id="fc" role="button" tabindex="0" aria-label="Retourner la carte"><div class="flash-in">
+        <div class="face front"><div class="big">${esc(w.cr)}</div><div class="hint">Touche pour retourner</div></div>
+        <div class="face backf"><div class="big">${esc(w.fr)}</div>${w.note?`<div class="hint">${esc(w.note)}</div>`:""}</div>
+      </div></div>
+      <div class="row"><button class="btn ghost" id="no">À revoir</button><button class="btn" id="yes">Je savais</button></div>`;
+    const fc=$("#fc");fc.onclick=()=>fc.classList.toggle("flip");fc.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fc.classList.toggle("flip");}};
+    $("#no").onclick=()=>{setBox(w.id,false);i++;draw();};
+    $("#yes").onclick=()=>{setBox(w.id,true);i++;draw();};
+  };
+  draw();
+}
+
+function quiz(pl,back){
+  const qs=shuffle(pl.words).slice(0,Math.min(8,pl.words.length)).map(w=>{
+    const dir=Math.random()<.5,others=shuffle(pl.words.filter(x=>x.id!==w.id)).slice(0,3);
+    return {w,dir,prompt:dir?w.cr:w.fr,answer:dir?w.fr:w.cr,opts:shuffle([w,...others]).map(o=>dir?o.fr:o.cr)};
+  });
+  let i=0,score=0;
+  header("Quiz · "+pl.place,back);
+  const draw=()=>{
+    if(i>=qs.length){
+      const xp=score*2;addXp(xp);
+      const win=score>=Math.ceil(qs.length*.75);
+      const newObj=win&&!S.objets[pl.objet.id];
+      if(win){S.done[pl.id]=true;S.objets[pl.objet.id]=true;save();}
+      $("#main").innerHTML=`<div class="result"><div class="score">${score}/${qs.length}</div>
+        ${newObj?`<div class="card" style="text-align:center;margin-top:10px"><div style="color:var(--wood2)">${svg(pl.objet.id,64)}</div><div class="hand" style="font-size:30px;color:var(--wood2)">${esc(pl.objet.cr)}</div><small style="color:var(--muted)">Nouvel objet pour ton musée</small><p style="font-size:14px;margin-top:8px">${esc(pl.objet.story)} ${ref(pl.objet.s)}</p></div>`
+        :`<h2>${win?"Lé gayar !":"Encore un effort, marmay !"}</h2><p class="sub">${win?"Bien joué.":"Il faut 6 bonnes réponses sur 8 pour gagner l'objet."}</p>`}
+        <p class="sub">+${xp} XP</p><button class="btn" id="again">Refaire</button><button class="btn ghost" id="out">Terminer</button></div>`;
+      $("#again").onclick=()=>quiz(pl,back);$("#out").onclick=back;return;
+    }
+    const q=qs[i];
+    $("#main").innerHTML=`<div class="counter">Question ${i+1} / ${qs.length}</div>
+      <div class="q"><small>${q.dir?"Que veut dire…":"Comment dit-on en créole…"}</small><div class="big">${esc(q.prompt)}</div></div>
+      ${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb" aria-live="polite"></div>`;
+    $$(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===q.answer;
+      $$(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.answer)x.classList.add("ok");});
+      if(!ok)b.classList.add("ko");
+      $("#fb").innerHTML=ok?'<span style="color:var(--ok)">Lé bon !</span>':`<span style="color:var(--ko)">Réponse : ${esc(q.answer)}</span>`;
+      if(ok)score++;setBox(q.w.id,ok);
+      setTimeout(()=>{i++;draw();},ok?800:1600);
+    });
+  };
+  draw();
+}
+
+function dialog(pl){
+  header("Dialogue · "+pl.place,()=>place(pl));
+  let h=`<p class="sub">Lis à voix haute, puis cache la traduction pour t'entraîner.</p><div class="dialog">`;
+  pl.dialog.forEach(d=>h+=`<div class="line ${d[0]==="G"?"b":""}"><div class="who">${d[0]==="G"?"G":"Toi"}</div><div class="bub"><b>${esc(d[1])}</b><small class="tr">${esc(d[2])}</small></div></div>`);
+  h+=`</div><button class="btn lamp" id="rep">Réponds à Gramoun</button><button class="btn ghost" id="tg">Cacher la traduction</button><button class="btn" id="fin">J'ai pratiqué (+3 XP)</button>`;
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  let hid=false;
+  $("#tg").onclick=()=>{hid=!hid;$$(".tr").forEach(e=>e.style.visibility=hid?"hidden":"visible");$("#tg").textContent=hid?"Afficher la traduction":"Cacher la traduction";};
+  $("#fin").onclick=()=>{addXp(3);toast("+3 XP");place(pl);};
+  $("#rep").onclick=()=>replyMode(pl);
+}
+
+/* =====================================================================
+   LA VEILLÉE : conte, sirandanes, proverbes
+   ===================================================================== */
+function veillee(){
+  setTab("veillee");header();
+  const nSir=Object.keys(S.sir).length;
+  $("#main").innerHTML=`<h2>La veillée</h2><p class="sub">Lontan, le soir, on se réunissait pour les zistoir et les devinettes.</p>
+  <button class="room" id="vm"><span class="ico">${svg("musee",34)}</span><span class="t"><small>Listoir</small><b>L'histoire vivante de La Réunion</b><span>Esclavage, liberté, engagés, maloya</span></span></button>
+  <button class="room" id="v1"><span class="ico">${svg("feu",34)}</span><span class="t"><small>Zistoir</small><b>${esc(ZISTOIR.title)}</b><span>Complète le conte en créole</span></span>${S.story?'<span class="tag">Fini</span>':""}</button>
+  <button class="room" id="v2"><span class="ico">${svg("lanp",34)}</span><span class="t"><small>Sirandanes</small><b>Kosa in soz ?</b><span>Devine l'objet lontan · ${nSir}/${SIR_TOTAL}</span></span></button>
+  <h2 style="margin-top:20px">Provèrb</h2>
+  ${PROVERBES.map(p=>`<div class="prov" style="margin-bottom:10px">${ref(p.s)}<div class="cr">${esc(p.cr)}</div><div class="fr">${esc(p.fr)}</div></div>`).join("")}`+mediaBlock("veillee","Contes, poésie, musique : pour aller plus loin");
+  $("#v1").onclick=story;$("#vm").onclick=()=>memoire(veillee);$("#v2").onclick=()=>sirandane(0);
+}
+
+function story(){
+  header("Zistoir · Ti Jean",veillee);
+  let i=0,score=0;
+  const shown=[];
+  const draw=()=>{
+    let h=`<p class="sub">Les formules d'ouverture et de fin sont celles des conteurs réunionnais ${ref(3)} ; le récit est une création originale.</p>`;
+    shown.forEach(l=>h+=`<div class="story-line"><div class="cr">${esc(l.cr.replace("___",l.ans||""))}${ref(l.s)}</div><div class="fr">${esc(l.fr)}</div></div>`);
+    if(i>=ZISTOIR.lines.length){
+      if(!S.story){S.story=true;addXp(10);}else save();
+      h+=`<div class="result"><h2>Zistoir fini !</h2><p class="sub">${score} mot(s) trouvé(s) du premier coup.</p><button class="btn" id="out">Retour à la veillée</button></div>`;
+      $("#main").innerHTML=h;$("#out").onclick=veillee;window.scrollTo(0,document.body.scrollHeight);return;
+    }
+    const l=ZISTOIR.lines[i];
+    if(!l.ans){h+=`<div class="story-line"><div class="cr">${esc(l.cr)}${ref(l.s)}</div><div class="fr">${esc(l.fr)}</div></div><button class="btn" id="nx">Continuer</button>`;}
+    else{
+      const parts=l.cr.split("___");
+      h+=`<div class="q"><small>Quel mot manque ?</small><div class="big">${esc(parts[0])}<span class="gap">?</span>${esc(parts[1])}</div><div class="fr">${esc(l.fr)}</div></div>${shuffle(l.opts).map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb" aria-live="polite"></div>`;
+    }
+    $("#main").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
+    if(!l.ans){$("#nx").onclick=()=>{shown.push(l);i++;draw();};return;}
+    let first=true;
+    $$(".opt").forEach(b=>b.onclick=()=>{
+      if(b.textContent===l.ans){if(first)score++;b.classList.add("ok");$$(".opt").forEach(x=>x.disabled=true);$("#fb").innerHTML='<span style="color:var(--ok)">Lé bon !</span>';setTimeout(()=>{shown.push(l);i++;draw();},700);}
+      else{first=false;b.classList.add("ko");b.disabled=true;$("#fb").innerHTML='<span style="color:var(--ko)">Essaie encore</span>';}
+    });
+  };
+  draw();
+}
+
+function sirandane(i){
+  if(i>=SIR_TOTAL){header("Sirandanes",veillee);$("#main").innerHTML=`<div class="result"><div class="score">${Object.keys(S.sir).length}/${SIR_TOTAL}</div><h2>Ou lé fò !</h2><button class="btn" id="out">Retour à la veillée</button></div>`;$("#out").onclick=veillee;return;}
+  if(i>=SIRANDANES.length){premium();toast("Les autres sirandanes sont dans la version complète.");return;}
+  const s=SIRANDANES[i];
+  header("Sirandane "+(i+1)+" / "+SIR_TOTAL,veillee);
+  $("#main").innerHTML=`<div class="gramoun"><div class="av">G</div><div class="bub"><div class="cr">Sirandane !</div><div class="fr">Devinette traditionnelle, ouverte par « Kosa in soz ? » ${ref(3)}. Celle-ci est une création originale.</div></div></div>
+  <div class="q"><div class="big" style="font-size:30px">${esc(s.q)}</div><div class="fr">${esc(s.fr)}</div></div>
+  ${shuffle(s.opts).map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb" aria-live="polite"></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===s.ans;
+    $$(".opt").forEach(x=>{x.disabled=true;if(x.textContent===s.ans)x.classList.add("ok");});
+    if(!ok)b.classList.add("ko");
+    if(ok&&!S.sir[i]){S.sir[i]=true;addXp(3);}
+    $("#fb").innerHTML=ok?'<span style="color:var(--ok)">Ou la trouv !</span>':`<span style="color:var(--ko)">C'était : ${esc(s.ans)}</span>`;
+    setTimeout(()=>sirandane(i+1),ok?1000:1700);
+  });
+}
+
+/* =====================================================================
+   MON MUSÉE LONTAN
+   ===================================================================== */
+async function musee(){
+  setTab("musee");header();
+  const alb=await album();
+  let h=alb+`<h2 style="margin-top:22px">Mon musée lontan</h2><p class="sub">Chaque pièce réussie de la kaz t'offre un objet d'autrefois et son histoire.</p><div class="grid">`;
+  PLACES.forEach(pl=>{const g=S.objets[pl.objet.id];
+    h+=`<div class="obj ${g?"":"miss"}"><div class="ico">${svg(pl.objet.id,58)}</div>${g?`<b>${esc(pl.objet.cr)}</b><small>${esc(pl.objet.fr)}</small><p>${esc(pl.objet.story)} ${ref(pl.objet.s)}</p>`:`<b style="color:#b9aa88">???</b><small>À gagner : ${esc(pl.place)}</small>`}</div>`;});
+  h+=`</div>`;
+  if(PHOTOS.musee&&PHOTOS.musee.length)h+=`<h2 style="margin-top:22px">La Réunion d'autrefois</h2><p class="sub">Photographies anciennes du domaine public.</p>`+PHOTOS.musee.map(photoHtml).join("");
+  $("#main").innerHTML=h+mediaBlock("musee","Les objets lontan à la radio et à l'écran");window.scrollTo(0,0);
+  bindAlbum(musee);
+}
+
+/* =====================================================================
+   RÉPONDS À GRAMOUN : passer de « je comprends » à « je parle »
+   ===================================================================== */
+function replyMode(pl){
+  header("Réponds à Gramoun · "+pl.place,()=>dialog(pl));
+  const pool=PLACES.filter(p=>p.dialog&&p.id!==pl.id).flatMap(p=>p.dialog.filter(d=>d[0]!=="G").map(d=>d[1]));
+  let i=0,score=0,asked=0;const shown=[];
+  const draw=()=>{
+    let h=`<p class="sub">Gramoun te parle. Choisis ta réponse en créole.</p><div class="dialog">`;
+    shown.forEach(d=>h+=`<div class="line ${d[0]==="G"?"b":""}"><div class="who">${d[0]==="G"?"G":"Toi"}</div><div class="bub"><b>${esc(d[1])}</b><small>${esc(d[2])}</small></div></div>`);
+    h+=`</div>`;
+    if(i>=pl.dialog.length){
+      if(asked)addXp(score*2);
+      h+=`<div class="result"><div class="score">${score}/${asked}</div><h2>${score===asked?"Ou koz kréol !":"Encore un tour ?"}</h2><button class="btn" id="again">Recommencer</button><button class="btn ghost" id="out">Terminer</button></div>`;
+      $("#main").innerHTML=h;$("#again").onclick=()=>replyMode(pl);$("#out").onclick=()=>place(pl);window.scrollTo(0,document.body.scrollHeight);return;
+    }
+    const d=pl.dialog[i];
+    if(d[0]==="G"){h+=`<button class="btn" id="nx">Écouter la suite</button>`;$("#main").innerHTML=h;$("#nx").onclick=()=>{shown.push(d);i++;draw();};window.scrollTo(0,document.body.scrollHeight);return;}
+    const opts=shuffle([d[1],...shuffle(pool.filter(x=>x!==d[1])).slice(0,2)]);
+    h+=`<div class="q"><small>Ta réponse doit dire :</small><div class="fr" style="font-size:16px;color:var(--ink)">« ${esc(d[2])} »</div></div>${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb" aria-live="polite"></div>`;
+    $("#main").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
+    $$(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===d[1];asked++;if(ok)score++;
+      $$(".opt").forEach(x=>{x.disabled=true;if(x.textContent===d[1])x.classList.add("ok");});if(!ok)b.classList.add("ko");
+      $("#fb").innerHTML=ok?'<span style="color:var(--ok)">Lé bon !</span>':'<span style="color:var(--ko)">Voici la bonne réponse</span>';
+      setTimeout(()=>{shown.push(d);i++;draw();},ok?800:1500);
+    });
+  };
+  draw();
+}
+
+/* =====================================================================
+   LÉKOL GRAMOUN : grammaire, faux amis, relief, missions
+   ===================================================================== */
+function lekol(){
+  setTab("lekol");header();
+  const nFa=Object.keys(S.fa).length;
+  let h=`<h2>Lékol Gramoun</h2><p class="sub">Ce que les listes de mots n'apprennent pas : comment la langue fonctionne, ses pièges pour un francophone, et comment l'île se décrit.</p>
+  <h2 style="font-size:18px">Les 4 clés de grammaire ${ref(2)}</h2>`;
+  LEKOL.forEach(k=>{const o=!!k.ex;h+=`<button class="room ${o?(S.lek[k.id]?"got":""):"locked"}" data-k="${k.id}"><span class="ico">${svg("ardoise",34)}</span><span class="t"><small>Clé ${k.id.slice(1)}</small><b>${esc(k.title)}</b></span>${o?(S.lek[k.id]?'<span class="tag">Réussie</span>':""):'<span class="tag">Premium</span>'}</button>`;});
+  h+=`<h2 style="font-size:18px;margin-top:18px">Jeux</h2>
+  <button class="room" id="g1"><span class="ico">${svg("etoile",34)}</span><span class="t"><small>Piège à faux amis</small><b>Ça ressemble au français… mais non !</b><span>${nFa}/${FAUX_TOTAL} déjoués</span></span></button>
+  <button class="room" id="g2"><span class="ico">${svg("kaz",34)}</span><span class="t"><small>Lé-ba ou lé-o ?</small><b>Situer l'île comme un Réunionnais</b><span>Meilleur score : ${S.relief}/${RELIEF.length}</span></span></button>
+  <h2 style="font-size:18px;margin-top:18px">Missions famille</h2><p class="sub">Une phrase à dire pour de vrai, à un proche. C'est à la maison que le créole se transmet.</p>`;
+  PLACES.filter(p=>open(p)&&p.mission).forEach(p=>h+=`<div class="card"><b style="color:var(--tole);font-size:13px">${esc(p.place)}</b><p style="margin-top:4px">${esc(p.mission)}</p></div>`);
+  if(PLACES.some(p=>!open(p)))h+=`<p class="sub">Les autres missions s'ouvrent avec toute la kaz.</p>`;
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  $$("[data-k]").forEach(el=>el.onclick=()=>{const k=LEKOL.find(x=>x.id===el.dataset.k);k.ex?cle(k):premium();});
+  $("#g1").onclick=()=>fauxAmis(0,0);$("#g2").onclick=relief;
+}
+
+function cle(k){
+  header("Clé "+k.id.slice(1)+" · "+k.title,lekol);
+  let h=`<div class="gramoun"><div class="av">G</div><div class="bub"><div class="fr" style="font-size:15px;color:var(--ink)">${esc(k.rule)}</div></div></div><h2>Exemples</h2>`;
+  k.ex.forEach(e=>h+=`<div class="word"><div><div class="cr">${esc(e.cr)}${ref(e.s)}</div><div class="fr">${esc(e.fr)}</div>${e.ours?'<div class="note">Traduction de Kaz Gramoun (la source donne la règle).</div>':""}${e.note?`<div class="note">${esc(e.note)}</div>`:""}</div></div>`);
+  h+=`<button class="btn" id="cq">Vérifier (${k.quiz.length} questions)</button>`;
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  $("#cq").onclick=()=>{
+    let i=0,score=0;
+    const draw=()=>{
+      if(i>=k.quiz.length){if(score===k.quiz.length){S.lek[k.id]=true;save();}addXp(score*2);
+        $("#main").innerHTML=`<div class="result"><div class="score">${score}/${k.quiz.length}</div><h2>${score===k.quiz.length?"Clé réussie !":"Relis les exemples et réessaie."}</h2><button class="btn" id="out">Retour à Lékol</button></div>`;$("#out").onclick=lekol;return;}
+      const q=k.quiz[i];
+      $("#main").innerHTML=`<div class="counter">${i+1} / ${k.quiz.length}</div><div class="q"><div class="fr" style="font-size:17px;color:var(--ink)">${esc(q.q)}</div></div>${shuffle(q.opts).map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb"></div>`;
+      $$(".opt").forEach(b=>b.onclick=()=>{const ok=b.textContent===q.ans;if(ok)score++;$$(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add("ok");});if(!ok)b.classList.add("ko");setTimeout(()=>{i++;draw();},ok?700:1400);});
+    };
+    draw();
+  };
+}
+
+function fauxAmis(i,score){
+  if(i>=FAUX_TOTAL){header("Piège à faux amis",lekol);$("#main").innerHTML=`<div class="result"><div class="score">${score}/${FAUX_TOTAL}</div><h2>Ou la pa tonb dan lo piège !</h2><button class="btn" id="out">Retour à Lékol</button></div>`;$("#out").onclick=lekol;return;}
+  if(i>=FAUX_AMIS.length){header("Piège à faux amis",lekol);$("#main").innerHTML=`<div class="result"><div class="score">${score}/${i}</div><h2>Bien joué !</h2><p class="sub">${FAUX_TOTAL-FAUX_AMIS.length} autres faux amis t'attendent dans toute la kaz.</p><button class="btn lamp" id="pr">Voir l'accès complet</button><button class="btn ghost" id="out">Retour à Lékol</button></div>`;$("#pr").onclick=premium;$("#out").onclick=lekol;return;}
+  const f=FAUX_AMIS[i];
+  const other=shuffle(FAUX_AMIS.filter(x=>x!==f))[0];
+  const opts=shuffle([f.vrai,f.piege,other.vrai]);
+  header("Piège à faux amis · "+(i+1)+"/"+FAUX_TOTAL,lekol);
+  $("#main").innerHTML=`<div class="q"><small>En créole, ce mot veut dire…</small><div class="big">${esc(f.cr)}</div></div>${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="feedback" id="fb" aria-live="polite"></div>`;
+  $$(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===f.vrai;
+    $$(".opt").forEach(x=>{x.disabled=true;if(x.textContent===f.vrai)x.classList.add("ok");});if(!ok)b.classList.add("ko");
+    if(ok&&!S.fa[f.cr]){S.fa[f.cr]=true;addXp(3);}
+    $("#fb").innerHTML=`<span style="color:${ok?"var(--ok)":"var(--ko)"}">${ok?"Piège déjoué !":"Piégé !"}</span><div style="font-weight:400;font-size:14px;color:var(--muted);margin-top:4px">« ${esc(f.cr)} » = ${esc(f.vrai)}, pas « ${esc(f.piege)} ». ${ref(f.s)}${f.ex?`<br>${esc(f.ex)}`:""}</div><button class="btn" id="nx">Suivant</button>`;
+    $("#nx").onclick=()=>fauxAmis(i+1,score+(ok?1:0));
+  });
+}
+
+function relief(){
+  const deck=shuffle(RELIEF);let i=0,score=0;
+  header("Lé-ba ou lé-o ?",lekol);
+  const draw=()=>{
+    if(i>=deck.length){if(score>S.relief){S.relief=score;}addXp(score);save();
+      $("#main").innerHTML=`<div class="result"><div class="score">${score}/${deck.length}</div><h2>${score===deck.length?"Ou koné lo péi !":"Encore un tour ?"}</h2><p class="sub">À La Réunion, on se situe souvent d'après le relief : la côte d'un côté, les régions en altitude et l'intérieur de l'autre. ${ref(6)}</p><button class="btn" id="again">Rejouer</button><button class="btn ghost" id="out">Retour à Lékol</button></div>`;
+      $("#again").onclick=relief;$("#out").onclick=lekol;return;}
+    const w=deck[i];
+    $("#main").innerHTML=`<div class="counter">${i+1} / ${deck.length}</div><div class="q"><small>Ce mot parle de…</small><div class="big">${esc(w.cr)}</div></div>
+    <div class="row"><button class="btn" id="ba" style="margin-top:0">La côte<br><small style="font-weight:400">lé-ba</small></button><button class="btn lamp" id="o" style="margin-top:0">Les Hauts<br><small style="font-weight:400">lé-o</small></button></div><div class="feedback" id="fb"></div>`;
+    const pick=z=>{const ok=z===w.zone;if(ok)score++;$("#ba").disabled=$("#o").disabled=true;$("#fb").innerHTML=ok?'<span style="color:var(--ok)">Lé bon !</span>':`<span style="color:var(--ko)">C'était ${w.zone==="ba"?"la côte":"les Hauts"}</span>`;setTimeout(()=>{i++;draw();},ok?700:1300);};
+    $("#ba").onclick=()=>pick("ba");$("#o").onclick=()=>pick("o");
+  };
+  draw();
+}
+
+/* =====================================================================
+   LISTOIR : l'histoire vivante — accès libre, sans quiz ni points
+   ===================================================================== */
+function memoire(back){
+  header("Listoir · l'histoire vivante",back||home);
+  let h=`<div class="gramoun"><div class="av">G</div><div class="bub"><div class="cr">Pou koz kréol, i fo koné d'où li sort.</div><div class="fr">Parler créole, c'est aussi savoir d'où il vient. (Phrase de Gramoun : création de Kaz Gramoun.)</div></div></div>`;
+  if(PHOTOS.listoir)h+=photoHtml(PHOTOS.listoir);
+  h+=`<p class="sub">Chaque phrase de cette page vient d'une source officielle, indiquée par son renvoi. Cette page est en accès libre : l'histoire ne se vend pas.</p><div class="tl">`;
+  MEMOIRE.forEach(m=>h+=`<div class="it"><div class="an">${esc(m.an)}</div><b>${esc(m.title)}</b><p>${esc(m.text)} ${ref(m.s)}</p></div>`);
+  h+=`</div>`+mediaBlock("memoire","Pour aller plus loin");
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+}
+function photoHtml(ph){return `<figure style="margin:0 0 14px"><img class="ph lontan" src="${esc(ph.src)}" alt="${esc(ph.alt||"")}" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption class="credit">${esc(ph.legende||"")}${ph.legende?" · ":""}${esc(ph.credit)} — ${esc(ph.licence)}${ph.page?` · <a href="${esc(ph.page)}" target="_blank" rel="noopener" style="color:var(--tole)">fiche</a>`:""}</figcaption></figure>`;}
+
+/* =====================================================================
+   MON ALBUM LONTAN : les photos de famille de l'utilisateur, sur son appareil
+   ===================================================================== */
+const DB={db:null,ok:true};
+function idb(){return new Promise((res,rej)=>{if(DB.db)return res(DB.db);let r;try{r=indexedDB.open("kazgramoun",1);}catch(e){DB.ok=false;return rej(e);}
+  r.onupgradeneeded=()=>r.result.createObjectStore("album",{keyPath:"id"});r.onsuccess=()=>{DB.db=r.result;res(DB.db);};r.onerror=()=>{DB.ok=false;rej(r.error);};});}
+async function albumAll(){try{const d=await idb();return await new Promise((res,rej)=>{const q=d.transaction("album").objectStore("album").getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>a.id-b.id));q.onerror=()=>rej(q.error);});}catch(e){return null;}}
+async function albumPut(o){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("album","readwrite");t.objectStore("album").put(o);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+async function albumDel(id){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("album","readwrite");t.objectStore("album").delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+const CAPS=["Mon gramoune","Momon","Papa","La kaz","Bann marmay","Bordmer","Lé-o"];
+async function album(){
+  const list=await albumAll();
+  let h=`<h2>Mon album lontan</h2><p class="sub">Ajoute les photos de tes gramounes, de la case, des marmay, et légende-les en créole. Elles restent sur ton appareil : elles ne sont envoyées nulle part.</p>`;
+  if(list===null){h+=`<div class="card">L'album n'est pas disponible dans ce navigateur. Ouvre Kaz Gramoun dans Chrome, Safari ou Firefox.</div>`;return h;}
+  h+=`<label class="btn lamp" for="phin" style="cursor:pointer">Ajouter une photo</label><input id="phin" type="file" accept="image/*" style="position:absolute;left:-9999px">
+  <label style="display:flex;gap:8px;align-items:center;margin:10px 2px;font-size:14px"><input type="checkbox" id="sep" ${S.sep!==false?"checked":""}> Effet lontan (sépia)</label>`;
+  if(!list.length)h+=`<div class="empty">Ton album est vide. Commence par une photo d'un ancien de ta famille.</div>`;
+  else h+=`<div class="alb">${list.map(x=>`<div class="c"><img class="ph ${S.sep!==false?"lontan":""}" src="${x.data}" alt="${esc(x.cap||"Photo de famille")}"><p>${esc(x.cap||"")}</p><button class="chip" data-ed="${x.id}">Légende</button><button class="chip" data-del="${x.id}">Retirer</button></div>`).join("")}</div>`;
+  return h;
+}
+function bindAlbum(rerender){
+  const inp=$("#phin");if(!inp)return;
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const data=await shrink(f);await albumPut({id:Date.now(),data,cap:""});toast("Photo ajoutée");rerender();}catch(e){toast("Impossible d'ajouter cette photo.");}};
+  $("#sep").onchange=e=>{S.sep=e.target.checked;save();rerender();};
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed){await albumDel(+b.dataset.del);rerender();}else{b.dataset.armed=1;b.textContent="Confirmer ?";}});
+  $$("[data-ed]").forEach(b=>b.onclick=()=>caption(+b.dataset.ed,rerender));
+}
+async function caption(id,back){
+  const list=await albumAll();const x=list&&list.find(y=>y.id===id);if(!x)return back();
+  header("Légende en créole",back);
+  $("#main").innerHTML=`<img class="ph ${S.sep!==false?"lontan":""}" src="${x.data}" alt=""><label for="capin" style="display:block;font-weight:700;margin-top:12px;color:var(--wood2)">Ta légende</label><input class="code" id="capin" maxlength="60" value="${esc(x.cap||"")}" style="letter-spacing:0">
+  <p class="sub" style="margin-top:8px">Des mots de ta kaz pour t'aider :</p><div>${CAPS.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><button class="btn" id="capok">Enregistrer</button>`;
+  $$("[data-c]").forEach(b=>b.onclick=()=>{const i=$("#capin");i.value=(i.value?i.value+" ":"")+b.dataset.c;});
+  $("#capok").onclick=async()=>{x.cap=$("#capin").value.trim();await albumPut(x);back();};
+}
+
+/* =====================================================================
+   SOURCES
+   ===================================================================== */
+function sources(hl){
+  header("Nos sources",home);
+  let h=`<p class="sub">Chaque mot, proverbe et objet marqué « réf. » vient d'une de ces sources officielles, dans la graphie qu'elle utilise. Les graphies du créole varient d'une source à l'autre. Les sources 1 et 4 sont publiées en anglais : leur traduction en français est la nôtre.</p>`;
+  Object.entries(SOURCES).forEach(([n,x])=>h+=`<div class="src ${+n===hl?"hl":""}" id="src${n}"><b>${n}. ${esc(x.title)}</b><div>${esc(x.org)}</div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>`);
+  h+=`<h2 style="margin-top:18px">Médias officiels cités</h2><p class="sub">Vidéos, émissions et études liées depuis l'appli. Leurs descriptions reprennent le texte des pages officielles.</p>${mediaCards(MEDIA)}`;
+  h+=`<div class="card"><b style="color:var(--wood2)">Créations originales</b><p style="font-size:14px;margin-top:4px">Les dialogues avec Gramoun, le récit du conte et le texte des sirandanes sont écrits pour Kaz Gramoun dans les formes de la tradition orale. Les mots sans « réf. » sont d'usage courant.</p></div><div class="card"><b style="color:var(--wood2)">Droits réservés</b><p style="font-size:14px;margin-top:4px">© Kaz Gramoun. Textes, conte, dialogues, devinettes, illustrations et code sont protégés par le droit d'auteur. Le titulaire s'oppose à toute fouille de textes et de données, y compris pour l'entraînement d'intelligences artificielles (art. L. 122-5-3 du code de la propriété intellectuelle). <a href="droits.html" target="_blank" rel="noopener" style="color:var(--tole)">En savoir plus</a> · <a href="mentions-legales.html" target="_blank" rel="noopener" style="color:var(--tole)">Mentions légales</a></p></div>`;
+  $("#main").innerHTML=h;
+  const el=hl&&document.getElementById("src"+hl);if(el)el.scrollIntoView({block:"center"});else window.scrollTo(0,0);
+}
+
+/* =====================================================================
+   PREMIUM
+   ===================================================================== */
+function premium(){
+  setTab("premium");header();
+  if(CONFIG.testMode){$("#main").innerHTML=`<div class="premium"><h3>La kaz complète arrive bientôt</h3><p style="margin-top:8px">Tu utilises la version de test de Kaz Gramoun : les deux premières pièces, la Listoir, la clé 1 de Lékol, le conte de Ti-Jean et ton album sont ouverts.</p><ul><li>5 autres pièces et leurs objets lontan</li><li>Toute Lékol et les 12 faux amis</li><li>Toutes les sirandanes et les missions famille</li></ul></div><div class="card">Ton avis compte : dis-nous ce que tu en penses, et ce qui te ferait acheter la version complète.${CONFIG.contact?`<br><b>Écris-nous : ${esc(CONFIG.contact)}</b>`:""}</div><button class="btn" id="go">Retour à la kaz</button>`;$("#go").onclick=home;return;}
+  if(S.premium){$("#main").innerHTML=`<div class="premium"><h3>Premium activé</h3><p style="margin-top:8px">Mersi ! Toute la kaz t'est ouverte.</p></div><button class="btn" id="go">Retour à la kaz</button>`;$("#go").onclick=home;return;}
+  $("#main").innerHTML=`<div class="premium"><h3>Ouvre toute la kaz</h3>
+    <ul><li>Les ${PLACES.length-CONFIG.freePlaces} autres pièces : le chemin, la maison, la boutique, la cuisine, le bazar</li><li>Les 7 objets lontan de ton musée</li><li>Toutes les sirandanes de la veillée</li><li>Les 4 clés de grammaire et les 12 faux amis de Lékol</li><li>Les 7 missions famille</li><li>Accès à vie, sans abonnement</li></ul>
+    <div class="price">${esc(CONFIG.price)} <small>une seule fois</small></div>
+    <a class="btn lamp" href="${esc(CONFIG.buyUrl)}" target="_blank" rel="noopener">Acheter l'accès</a></div>
+    <div class="card"><label for="cd" style="font-weight:700;color:var(--wood2)">Tu as un code d'activation ?</label><div style="font-size:14px;color:var(--muted)">Il t'a été envoyé par e-mail après l'achat.</div>
+    <input class="code" id="cd" placeholder="KOZ-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button class="btn" id="ok">Activer</button></div>`;
+  $("#ok").onclick=async()=>{
+    const c=$("#cd").value.trim().toUpperCase();if(!c)return;
+    $("#ok").disabled=true;$("#ok").textContent="Vérification…";
+    let raw=null;try{raw=await unwrap(c);}catch(e){}
+    if(!raw){$("#ok").disabled=false;$("#ok").textContent="Activer";toast("Code invalide.");return;}
+    try{await openVault(raw);}catch(e){$("#ok").disabled=false;$("#ok").textContent="Activer";toast("Activation impossible sur ce navigateur.");return;}
+    S.premium=true;S.k=b64e(raw);save();toast("Toute la kaz est ouverte, mersi !");premium();
+  };
+}
+
+(async()=>{
+  if(S.premium&&S.k){try{await openVault(b64d(S.k));}catch(e){S.premium=false;delete S.k;save();}}
+  else if(S.premium){S.premium=false;save();}
+  home();ritual();
+})();
+}
+</script>
+</body>
+</html>
